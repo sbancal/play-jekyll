@@ -109,7 +109,7 @@ ifeq ($(shell basename $(CONTAINER_RUNTIME)),podman)
 		-v "$$(pwd):/app:Z" \
 		-w /app \
 		ruby:3.2-alpine \
-		sh -c "apk add --no-cache build-base git nodejs npm && bundle install && bundle exec jekyll serve --host 0.0.0.0 --port 4000 --livereload"
+		sh -c "apk add --no-cache build-base git nodejs npm && bundle install && bundle exec jekyll serve --config _config.yml,_config_dev.yml --host 0.0.0.0 --port 4000 --livereload"
 else
 	$(CONTAINER_RUNTIME) run --rm -it \
 		--name $(CONTAINER_NAME)-quick \

@@ -27,4 +27,4 @@ EXPOSE 4000
 ENV JEKYLL_ENV=development
 
 # Default command to serve the site
-CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--port", "4000", "--livereload"]
+CMD ["bundle", "exec", "jekyll", "serve", "--config", "_config.yml,_config_dev.yml", "--host", "0.0.0.0", "--port", "4000", "--livereload"]
