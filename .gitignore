@@ -18,8 +18,10 @@ Gemfile.lock
 ehthumbs.db
 Thumbs.db
 
-# IDE files
-.vscode/
+# IDE files (keep shared development settings)
+.vscode/launch.json
+.vscode/tasks.json
+.vscode/*.code-workspace
 .idea/
 *.swp
 *.swo

@@ -2,27 +2,27 @@
 layout: default
 ---
 
-<div class="home">
-  <h1>Hello World!</h1>
-  <p>Welcome to my Jekyll site. This is a simple Hello World example.</p>
+# Hello World!
+{:.home}
 
-  <h2>About Jekyll</h2>
-  <p>Jekyll is a static site generator that's perfect for GitHub Pages. It transforms your plain text into static websites and blogs.</p>
+Welcome to my Jekyll site. This is a simple Hello World example.
 
-  <h2>Getting Started</h2>
-  <p>You can edit this page by modifying the <code>index.md</code> file in the root directory.</p>
+## About Jekyll
 
-  <h2>Posts</h2>
-  {% if site.posts.size > 0 %}
-    <ul>
-      {% for post in site.posts %}
-        <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p>No posts yet. Create your first post in the <code>_posts</code> directory!</p>
-  {% endif %}
-</div>
+Jekyll is a static site generator that's perfect for GitHub Pages. It transforms your plain text into static websites and blogs.
+
+## Getting Started
+
+You can edit this page by modifying the `index.md` file in the root directory.
+
+## Posts
+
+{% if site.posts.size > 0 %}
+
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | relative_url }}) - _{{ post.date | date: "%B %d, %Y" }}_{:.post-date}
+{% endfor %}
+
+{% else %}
+No posts yet. Create your first post in the `_posts` directory!
+{% endif %}
